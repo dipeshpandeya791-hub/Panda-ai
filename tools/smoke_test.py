@@ -63,7 +63,19 @@ def density() -> float:
     return int(re.findall(r"\d+", shell("wm density"))[-1]) / 160
 
 
+def keyboard_open() -> bool:
+    return "mInputShown=true" in shell("dumpsys input_method")
+
+
+def close_keyboard() -> None:
+    """Back closes an open keyboard. Only used while our own app is in front."""
+    if keyboard_open() and PACKAGE in focus():
+        shell("input keyevent 4")
+        time.sleep(1.5)
+
+
 def swipe_page(up: bool) -> None:
+    close_keyboard()
     width, height = screen_size()
     start, end = (0.70, 0.35) if up else (0.35, 0.70)
     shell(f"input swipe {width // 20} {int(height * start)} {width // 20} {int(height * end)} 250")
@@ -137,19 +149,15 @@ def go_home_tab() -> None:
     top()
 
 
-def keyboard_open() -> bool:
-    return "mInputShown=true" in shell("dumpsys input_method")
-
-
-def command(text: str) -> bool:
-    """Types a command into the Home screen box and presses Send."""
+def type_command(text: str) -> ET.Element | None:
+    """Types into the Home screen box. Returns the Send button, found with the keyboard open."""
     if reset_needed[0]:
         shell(f"am force-stop {PACKAGE}")
         reset_needed[0] = False
     go_home_tab()
     field = find(lambda n: n.get("class") == "android.widget.EditText")
     if field is None:
-        return False
+        return None
     tap(field)
     typed = text.replace(" ", "%s")
     shell(f"input text '{typed}'")
@@ -162,13 +170,19 @@ def command(text: str) -> bool:
         time.sleep(1)
     if not arrived:
         print(f"      the box did not receive '{text}'", flush=True)
+        return None
     # The Send button must be reachable while the keyboard is open, as it is for a person.
-    keyboard = keyboard_open()
-    sent = arrived and tap_text("Send", scrolls=0)
-    if keyboard and keyboard_open():
-        shell("input keyevent 4")
-        time.sleep(1)
-    return sent
+    buttons = [n for n in dump() if n.get("text") == "Send"]
+    return buttons[0] if buttons else None
+
+
+def command(text: str) -> bool:
+    """Types a command and presses Send."""
+    button = type_command(text)
+    if button is None:
+        return False
+    tap(button)
+    return True
 
 
 def says(name: str, text: str, expected: str) -> bool:
@@ -306,12 +320,18 @@ def run_checks(apk: str) -> None:
     check("reminder notification arrives", "drink water" in shell("dumpsys notification --noredact"))
 
     # Screen control: only global actions can be driven from here.
+    button = type_command("go home")
     shell(f"settings put secure enabled_accessibility_services {ACCESSIBILITY}")
     shell("settings put secure accessibility_enabled 1")
-    time.sleep(4)
-    sent = command("go home")
+    time.sleep(8)
+    if button is not None:
+        x, y = center(button)
+        shell(f"input tap {x} {y}")
     time.sleep(5)
-    check("screen control performs 'go home'", sent and PACKAGE not in focus())
+    left_app = button is not None and PACKAGE not in focus()
+    if not check("screen control performs 'go home'", left_app):
+        print("      accessibility:", " ".join(re.findall(r".*(?:Bound|Enabled|Binding|Crashed) services.*",
+                                                           shell("dumpsys accessibility")))[:600])
 
     # History shows only action names.
     go_home_tab()

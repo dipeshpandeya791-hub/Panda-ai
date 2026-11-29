@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -64,6 +65,13 @@ fun HomeScreen(viewModel: MainViewModel, onTalk: () -> Unit, onSetup: () -> Unit
     val screenControlReady = remember(resumes) { SpandaAccessibilityService.isEnabled(context) }
     val canFloat = remember(resumes) {
         Settings.canDrawOverlays(context) && SetupItem.NOTIFICATIONS.isDone(context)
+    }
+
+    val focus = LocalFocusManager.current
+    // Closing the keyboard after sending leaves room to see the reply.
+    val send = {
+        focus.clearFocus()
+        viewModel.send()
     }
 
     var playState by remember { mutableStateOf<String?>(null) }
@@ -154,9 +162,9 @@ fun HomeScreen(viewModel: MainViewModel, onTalk: () -> Unit, onSetup: () -> Unit
             label = { Text(stringResource(R.string.type_command)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-            keyboardActions = KeyboardActions(onSend = { viewModel.send() }),
+            keyboardActions = KeyboardActions(onSend = { send() }),
             trailingIcon = {
-                TextButton(onClick = { viewModel.send() }, enabled = viewModel.draft.isNotBlank()) {
+                TextButton(onClick = { send() }, enabled = viewModel.draft.isNotBlank()) {
                     Text(stringResource(R.string.send))
                 }
             },
