@@ -20,6 +20,7 @@ dependencies {
 }
 
 tasks.test {
+    testLogging { events("passed", "failed", "skipped") }
     // Tests read the same tools.json that ships in the app.
     systemProperty("spanda.tools", rootProject.file("../shared/tools.json").absolutePath)
 }

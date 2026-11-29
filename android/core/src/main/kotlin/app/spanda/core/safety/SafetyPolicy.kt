@@ -27,6 +27,18 @@ object SafetyPolicy {
         return words.any { word -> word in blockedWords || blockedFragments.any { it in word } }
     }
 
+    // Xiaomi shows its own permission pop-ups and app controls from these.
+    private val protectedPackages = setOf("com.lbe.security.miui", "com.miui.securitycenter", "com.miui.permcenter")
+
+    /**
+     * Screens that grant permissions or install apps. They may be opened by name, but
+     * screen control never reads or taps them.
+     */
+    fun isProtectedSystemScreen(packageName: String): Boolean {
+        val name = packageName.lowercase()
+        return name in protectedPackages || name.endsWith("permissioncontroller") || name.endsWith("packageinstaller")
+    }
+
     private val sensitiveHints = Regex(
         "pass ?word|passcode|\\bpin\\b|\\botp\\b|one[- ]time|verification code|security code|\\bcvv\\b|\\bcvc\\b|" +
             "card ?number|credit ?card|debit ?card|\\bmpin\\b|पासवर्ड|ओटीपी|पिन",
@@ -44,6 +56,9 @@ object SafetyPolicy {
     private val riskyTaps = Regex(
         "(?<![\\p{L}\\p{M}])(send|delete|remove|erase|pay|buy|purchase|order|checkout|transfer|uninstall|install|" +
             "reset|format|confirm|submit|post|share|publish|call|password|log ?out|sign ?out|block|report|" +
+            "yes|ok|okay|allow|accept|agree|continue|proceed|clear|wipe|empty|discard|donate|subscribe|" +
+            "unsubscribe|withdraw|recharge|top ?up|book|reply|forward|upload|deactivate|disable|leave|" +
+            "हाँ|हां|हो|ठीक है|ठिक छ|डिलीट|डिलिट|" +
             "भेजें|भेजो|हटाएं|हटाओ|मिटाएं|भुगतान|खरीदें|पठाउनुहोस्|पठाऊ|मेटाउनुहोस्|तिर्नुहोस्|किन्नुहोस्)(?![\\p{L}\\p{M}])",
         RegexOption.IGNORE_CASE,
     )

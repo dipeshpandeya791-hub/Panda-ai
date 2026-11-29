@@ -99,6 +99,22 @@ class LogicTest {
         listOf("Search", "Next", "Settings", "Display", "Sender name").forEach { assertFalse(it, SafetyPolicy.isRiskyTap(it)) }
     }
 
+    @Test fun permissionAndInstallerScreensAreProtected() {
+        listOf(
+            "com.lbe.security.miui", "com.miui.securitycenter", "com.miui.packageinstaller",
+            "com.google.android.permissioncontroller", "com.android.packageinstaller",
+        ).forEach { assertTrue(it, SafetyPolicy.isProtectedSystemScreen(it)) }
+        listOf("com.whatsapp", "com.android.settings", "com.google.android.youtube")
+            .forEach { assertFalse(it, SafetyPolicy.isProtectedSystemScreen(it)) }
+    }
+
+    @Test fun acceptingAQuestionNeedsConfirmation() {
+        listOf("Yes", "OK", "Allow", "Accept", "I agree", "Continue", "Clear all", "Reply", "डिलीट", "send button")
+            .forEach { assertTrue(it, SafetyPolicy.isRiskyTap(it)) }
+        listOf("Books", "Looking", "Facebook", "Library", "Okra recipes")
+            .forEach { assertFalse(it, SafetyPolicy.isRiskyTap(it)) }
+    }
+
     @Test fun selectors() {
         val nodes = listOf(
             ScreenNode(0, "Search", "", "", false),

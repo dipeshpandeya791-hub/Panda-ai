@@ -89,6 +89,10 @@ androidComponents {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    testLogging { events("passed", "failed", "skipped") }
+}
+
 dependencies {
     implementation(project(":core"))
     implementation(project(":automation"))

@@ -42,12 +42,14 @@ import javax.inject.Singleton
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 
 data class AssistantState(
@@ -181,10 +183,12 @@ class AssistantEngine @Inject constructor(
     }
 
     private fun cancelRun() {
-        confirmations.cancel()
         speechInput.release()
-        job?.cancel()
+        // The job is cancelled first. Answering its question first would let it carry on for a moment.
+        val old = job
         job = null
+        old?.cancel()
+        confirmations.cancel()
         speaker.stop()
         shake.stop()
         hub.setActivity(Activity.NONE)
@@ -284,7 +288,8 @@ class AssistantEngine @Inject constructor(
         } catch (_: TimeoutCancellationException) {
             ToolResult(context.getString(R.string.timed_out), ok = false)
         } catch (e: CancellationException) {
-            log(spec.name, OUTCOME_STOPPED)
+            // A cancelled coroutine cannot write to the database without this.
+            withContext(NonCancellable) { log(spec.name, OUTCOME_STOPPED) }
             throw e
         } catch (_: SecurityException) {
             ToolResult(context.getString(R.string.permission_blocked), ok = false)

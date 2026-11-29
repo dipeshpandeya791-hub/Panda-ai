@@ -24,7 +24,7 @@
     <string name="going_to_sleep">Okay, I’ll take a nap.</string>
     <string name="hiding">Okay, I’m hiding. Switch me back on from the Home screen.</string>
     <string name="tts_no_engine">I can’t speak because no text-to-speech engine started.</string>
-    <string name="tts_no_voice">No voice is installed for this language, so the reply is shown only. You can add voices in your phone’s text-to-speech settings.</string>
+    <string name="tts_no_voice">No on-phone voice is installed for this language, so the reply is shown only. You can add voices in your phone’s text-to-speech settings.</string>
     <string name="no_app_for_that">No app on this phone could do that.</string>
     <string name="app_not_found">I couldn’t find an app called %1$s.</string>
     <string name="which_one">I found more than one: %1$s. Say the full name.</string>

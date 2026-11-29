@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="accessibility_service_label">Spanda screen control</string>
-    <string name="accessibility_service_description">When you ask, Spanda reads the text and buttons on your screen and taps, scrolls and types for you. It skips password fields, hides one-time codes and card numbers, refuses banking and payment apps, and does not save screen content. Nothing on your screen is sent anywhere.</string>
+    <string name="accessibility_service_description">When you ask, Spanda reads the text and buttons on your screen and taps, scrolls and types for you. It skips password fields, hides the one-time codes and card numbers it recognises, refuses the banking and payment apps it recognises, and does not save screen content. Nothing on your screen is sent anywhere.</string>
     <string name="notification_service_label">Spanda notification reader</string>
 </resources>

@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import app.spanda.R
@@ -106,7 +107,8 @@ class OverlayService : Service(), TouchActions {
                 return START_NOT_STICKY
             }
         }
-        if (!Settings.canDrawOverlays(this)) {
+        // Never run unseen: without notifications the person could not tell it is running.
+        if (!Settings.canDrawOverlays(this) || !NotificationManagerCompat.from(this).areNotificationsEnabled()) {
             stopSelf()
             return START_NOT_STICKY
         }

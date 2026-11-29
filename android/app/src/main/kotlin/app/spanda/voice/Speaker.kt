@@ -103,6 +103,7 @@ class Speaker @Inject constructor(
         val locale = Locale.forLanguageTag(languageTag)
         if (tts.isLanguageAvailable(locale) < TextToSpeech.LANG_AVAILABLE) return SpeakOutcome.NO_VOICE_FOR_LANGUAGE
         tts.language = locale
+        if (!useOnPhoneVoice(tts, locale)) return SpeakOutcome.NO_VOICE_FOR_LANGUAGE
         tts.setSpeechRate(rate)
         tts.setPitch(pitch)
         val spoken = text.take(TextToSpeech.getMaxSpeechInputLength() - 1)
@@ -133,6 +134,23 @@ class Speaker @Inject constructor(
             if (!done.isCompleted) tts.stop()
         }
         return SpeakOutcome.SPOKEN
+    }
+
+    /**
+     * Replies can contain screen or notification text, so a voice that needs the network is
+     * never used. Returns false when only network voices exist for this language.
+     */
+    private fun useOnPhoneVoice(tts: TextToSpeech, locale: Locale): Boolean {
+        val chosen = tts.voice
+        if (chosen != null && !chosen.isNetworkConnectionRequired) return true
+        val local = tts.voices.orEmpty()
+            .filter {
+                it.locale.language == locale.language && !it.isNetworkConnectionRequired &&
+                    TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features
+            }
+            .sortedByDescending { it.locale.country == locale.country }
+            .firstOrNull()
+        return local != null && tts.setVoice(local) == TextToSpeech.SUCCESS
     }
 
     fun stop() {

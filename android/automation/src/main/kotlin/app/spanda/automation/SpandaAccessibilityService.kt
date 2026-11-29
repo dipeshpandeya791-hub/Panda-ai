@@ -61,7 +61,7 @@ class SpandaAccessibilityService : AccessibilityService() {
     }
 
     private fun isBlocked(name: String): Boolean {
-        if (name.endsWith("permissioncontroller") || name.endsWith("packageinstaller")) return true
+        if (SafetyPolicy.isProtectedSystemScreen(name)) return true
         val label = try {
             val info = packageManager.getApplicationInfo(name, 0)
             packageManager.getApplicationLabel(info).toString()
@@ -152,7 +152,9 @@ class SpandaAccessibilityService : AccessibilityService() {
             if (match != null) {
                 var element = all[match.index]
                 val label = match.text.ifBlank { match.description }.ifBlank { query }
-                if (SafetyPolicy.isRiskyTap(query) || SafetyPolicy.isRiskyTap(label)) {
+                // Icon buttons often have no words, so the internal name is checked too.
+                val internalName = match.viewId.substringAfterLast('/').replace('_', ' ')
+                if (listOf(query, label, internalName).any(SafetyPolicy::isRiskyTap)) {
                     if (!confirm(label)) return ScreenResult.Failed(ScreenFailure.NOT_CONFIRMED)
                     delay(SETTLE_MS)
                     // The screen may have changed while the person was deciding.
