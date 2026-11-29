@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="panda_effect_shiver">
+  <g id="effect_shiver">
+    <path d="M3,44 L6,49 L3,54 L6,59" fill="none" stroke="#7CC6FE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90,44 L93,49 L90,54 L93,59" fill="none" stroke="#7CC6FE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

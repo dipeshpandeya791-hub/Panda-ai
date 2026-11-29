@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="spider_effect_sparkles">
+  <g id="effect_sparkles">
+    <path d="M10,12 L11.61,16.39 L16,18 L11.61,19.61 L10,24 L8.39,19.61 L4,18 L8.39,16.39 Z" fill="#FFC83D"/>
+    <path d="M86,7 L87.88,12.12 L93,14 L87.88,15.88 L86,21 L84.12,15.88 L79,14 L84.12,12.12 Z" fill="#1FB8D1"/>
+    <path d="M90,47.5 L91.21,50.79 L94.5,52 L91.21,53.21 L90,56.5 L88.79,53.21 L85.5,52 L88.79,50.79 Z" fill="#FFC83D"/>
+    <path d="M7,52 L8.07,54.93 L11,56 L8.07,57.07 L7,60 L5.93,57.07 L3,56 L5.93,54.93 Z" fill="#1FB8D1"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="spider_effect_party_hat">
+  <g id="effect_party_hat">
+    <path d="M48,0 L37,20 L59,20 Z" fill="#8B5CF6" stroke="#0B1020" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M43.5,10 L54,12" fill="none" stroke="#FFC83D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.8,2.5 C50.8,4.05 49.55,5.3 48,5.3 C46.45,5.3 45.2,4.05 45.2,2.5 C45.2,0.95 46.45,-0.3 48,-0.3 C49.55,-0.3 50.8,0.95 50.8,2.5 Z" fill="#FFB5C2"/>
+  </g>
+</svg>

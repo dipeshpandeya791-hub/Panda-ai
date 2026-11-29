@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="spider_sleeping">
+  <g id="character" opacity="0.72">
+    <g id="leg_1_upper">
+      <path d="M29,60 L17,69" fill="none" stroke="#8B5CF6" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="leg_1_lower">
+      <path d="M17,69 L14,91" fill="none" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16.3,91 C16.3,92.27 15.27,93.3 14,93.3 C12.73,93.3 11.7,92.27 11.7,91 C11.7,89.73 12.73,88.7 14,88.7 C15.27,88.7 16.3,89.73 16.3,91 Z" fill="#35E8FF"/>
+    </g>
+    <g id="leg_2_upper">
+      <path d="M28,54 L12,55" fill="none" stroke="#8B5CF6" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="leg_2_lower">
+      <path d="M12,55 L8,77" fill="none" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10.3,77 C10.3,78.27 9.27,79.3 8,79.3 C6.73,79.3 5.7,78.27 5.7,77 C5.7,75.73 6.73,74.7 8,74.7 C9.27,74.7 10.3,75.73 10.3,77 Z" fill="#35E8FF"/>
+    </g>
+    <g id="leg_3_upper">
+      <path d="M30,47 L15,39" fill="none" stroke="#8B5CF6" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="leg_3_lower">
+      <path d="M15,39 L7,55" fill="none" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9.3,55 C9.3,56.27 8.27,57.3 7,57.3 C5.73,57.3 4.7,56.27 4.7,55 C4.7,53.73 5.73,52.7 7,52.7 C8.27,52.7 9.3,53.73 9.3,55 Z" fill="#35E8FF"/>
+    </g>
+    <g id="leg_4_upper">
+      <path d="M34,40 L23,24" fill="none" stroke="#8B5CF6" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="leg_4_lower">
+      <path d="M23,24 L12,34" fill="none" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14.3,34 C14.3,35.27 13.27,36.3 12,36.3 C10.73,36.3 9.7,35.27 9.7,34 C9.7,32.73 10.73,31.7 12,31.7 C13.27,31.7 14.3,32.73 14.3,34 Z" fill="#35E8FF"/>
+    </g>
+    <g id="leg_5_upper">
+      <path d="M67,60 L79,69" fill="none" stroke="#8B5CF6" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="leg_5_lower">
+      <path d="M79,69 L82,91" fill="none" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M84.3,91 C84.3,92.27 83.27,93.3 82,93.3 C80.73,93.3 79.7,92.27 79.7,91 C79.7,89.73 80.73,88.7 82,88.7 C83.27,88.7 84.3,89.73 84.3,91 Z" fill="#35E8FF"/>
+    </g>
+    <g id="leg_6_upper">
+      <path d="M68,54 L84,55" fill="none" stroke="#8B5CF6" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="leg_6_lower">
+      <path d="M84,55 L88,77" fill="none" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M90.3,77 C90.3,78.27 89.27,79.3 88,79.3 C86.73,79.3 85.7,78.27 85.7,77 C85.7,75.73 86.73,74.7 88,74.7 C89.27,74.7 90.3,75.73 90.3,77 Z" fill="#35E8FF"/>
+    </g>
+    <g id="leg_7_upper">
+      <path d="M66,47 L81,39" fill="none" stroke="#8B5CF6" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="leg_7_lower">
+      <path d="M81,39 L89,55" fill="none" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M91.3,55 C91.3,56.27 90.27,57.3 89,57.3 C87.73,57.3 86.7,56.27 86.7,55 C86.7,53.73 87.73,52.7 89,52.7 C90.27,52.7 91.3,53.73 91.3,55 Z" fill="#35E8FF"/>
+    </g>
+    <g id="leg_8_upper">
+      <path d="M62,40 L73,24" fill="none" stroke="#8B5CF6" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="leg_8_lower">
+      <path d="M73,24 L84,34" fill="none" stroke="#8B5CF6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M86.3,34 C86.3,35.27 85.27,36.3 84,36.3 C82.73,36.3 81.7,35.27 81.7,34 C81.7,32.73 82.73,31.7 84,31.7 C85.27,31.7 86.3,32.73 86.3,34 Z" fill="#35E8FF"/>
+    </g>
+    <g id="body">
+      <path d="M70,36 C70,45.94 60.15,54 48,54 C35.85,54 26,45.94 26,36 C26,26.06 35.85,18 48,18 C60.15,18 70,26.06 70,36 Z" fill="#1A2148" stroke="#8B5CF6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M43.53,25.89 C44.23,27.39 42.77,29.55 40.27,30.72 C37.77,31.89 35.17,31.61 34.47,30.11 C33.77,28.61 35.23,26.45 37.73,25.28 C40.23,24.11 42.83,24.39 43.53,25.89 Z" fill="#FFFFFF" opacity="0.25"/>
+    </g>
+    <g id="head">
+      <path d="M74,59 C74,71.15 62.36,81 48,81 C33.64,81 22,71.15 22,59 C22,46.85 33.64,37 48,37 C62.36,37 74,46.85 74,59 Z" fill="#252E66" stroke="#8B5CF6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M45.5,42.5 C45.5,43.6 44.6,44.5 43.5,44.5 C42.4,44.5 41.5,43.6 41.5,42.5 C41.5,41.4 42.4,40.5 43.5,40.5 C44.6,40.5 45.5,41.4 45.5,42.5 Z" fill="#35E8FF"/>
+      <path d="M54.5,42.5 C54.5,43.6 53.6,44.5 52.5,44.5 C51.4,44.5 50.5,43.6 50.5,42.5 C50.5,41.4 51.4,40.5 52.5,40.5 C53.6,40.5 54.5,41.4 54.5,42.5 Z" fill="#35E8FF"/>
+      <path d="M32.5,65 C32.5,66.33 30.71,67.4 28.5,67.4 C26.29,67.4 24.5,66.33 24.5,65 C24.5,63.67 26.29,62.6 28.5,62.6 C30.71,62.6 32.5,63.67 32.5,65 Z" fill="#FFB5C2" opacity="0.8"/>
+      <path d="M71.5,65 C71.5,66.33 69.71,67.4 67.5,67.4 C65.29,67.4 63.5,66.33 63.5,65 C63.5,63.67 65.29,62.6 67.5,62.6 C69.71,62.6 71.5,63.67 71.5,65 Z" fill="#FFB5C2" opacity="0.8"/>
+    </g>
+    <g id="eye_left">
+      <path d="M47.1,54 C47.1,59.08 43.25,63.2 38.5,63.2 C33.75,63.2 29.9,59.08 29.9,54 C29.9,48.92 33.75,44.8 38.5,44.8 C43.25,44.8 47.1,48.92 47.1,54 Z" fill="#FFFFFF"/>
+    </g>
+    <g id="eye_right">
+      <path d="M66.1,54 C66.1,59.08 62.25,63.2 57.5,63.2 C52.75,63.2 48.9,59.08 48.9,54 C48.9,48.92 52.75,44.8 57.5,44.8 C62.25,44.8 66.1,48.92 66.1,54 Z" fill="#FFFFFF"/>
+    </g>
+    <g id="pupil_left">
+      <path d="M43.6,55 C43.6,57.82 41.32,60.1 38.5,60.1 C35.68,60.1 33.4,57.82 33.4,55 C33.4,52.18 35.68,49.9 38.5,49.9 C41.32,49.9 43.6,52.18 43.6,55 Z" fill="#0B1020"/>
+      <path d="M42.3,52.8 C42.3,53.85 41.45,54.7 40.4,54.7 C39.35,54.7 38.5,53.85 38.5,52.8 C38.5,51.75 39.35,50.9 40.4,50.9 C41.45,50.9 42.3,51.75 42.3,52.8 Z" fill="#FFFFFF"/>
+    </g>
+    <g id="pupil_right">
+      <path d="M62.6,55 C62.6,57.82 60.32,60.1 57.5,60.1 C54.68,60.1 52.4,57.82 52.4,55 C52.4,52.18 54.68,49.9 57.5,49.9 C60.32,49.9 62.6,52.18 62.6,55 Z" fill="#0B1020"/>
+      <path d="M61.3,52.8 C61.3,53.85 60.45,54.7 59.4,54.7 C58.35,54.7 57.5,53.85 57.5,52.8 C57.5,51.75 58.35,50.9 59.4,50.9 C60.45,50.9 61.3,51.75 61.3,52.8 Z" fill="#FFFFFF"/>
+    </g>
+    <g id="eyelid_left">
+      <path d="M47.7,54 C47.7,59.41 43.58,63.8 38.5,63.8 C33.42,63.8 29.3,59.41 29.3,54 C29.3,48.59 33.42,44.2 38.5,44.2 C43.58,44.2 47.7,48.59 47.7,54 Z" fill="#252E66"/>
+      <path d="M32,54 C35.25,59 41.75,59 45,54" fill="none" stroke="#35E8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="eyelid_right">
+      <path d="M66.7,54 C66.7,59.41 62.58,63.8 57.5,63.8 C52.42,63.8 48.3,59.41 48.3,54 C48.3,48.59 52.42,44.2 57.5,44.2 C62.58,44.2 66.7,48.59 66.7,54 Z" fill="#252E66"/>
+      <path d="M51,54 C54.25,59 60.75,59 64,54" fill="none" stroke="#35E8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="mouth">
+      <path d="M51.2,68 C51.2,69.22 49.77,70.2 48,70.2 C46.23,70.2 44.8,69.22 44.8,68 C44.8,66.78 46.23,65.8 48,65.8 C49.77,65.8 51.2,66.78 51.2,68 Z" fill="#0B1020" stroke="#35E8FF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="accessories">
+      <path d="M33.2,24 C33.2,25.22 32.22,26.2 31,26.2 C29.78,26.2 28.8,25.22 28.8,24 C28.8,22.78 29.78,21.8 31,21.8 C32.22,21.8 33.2,22.78 33.2,24 Z" fill="#35E8FF"/>
+      <path d="M67.2,24 C67.2,25.22 66.22,26.2 65,26.2 C63.78,26.2 62.8,25.22 62.8,24 C62.8,22.78 63.78,21.8 65,21.8 C66.22,21.8 67.2,22.78 67.2,24 Z" fill="#35E8FF"/>
+      <path d="M38,22 C42,19 54,19 58,22" fill="none" stroke="#35E8FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="effect_zzz">
+    <path d="M68,22 L73,22 L68,27 L73,27" fill="none" stroke="#1FB8D1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M76,11 L83,11 L76,18 L83,18" fill="none" stroke="#1FB8D1" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M85,1 L94,1 L85,10 L94,10" fill="none" stroke="#1FB8D1" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

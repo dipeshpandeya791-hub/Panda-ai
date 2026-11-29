@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="panda_effect_battery">
+  <g id="effect_battery">
+    <path d="M37,66 L59,66 L59,80 L37,80 Z" fill="#FFF8EC" stroke="#1B1B1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M59,70 L62,70 L62,76 L59,76 Z" fill="#1B1B1F"/>
+    <path d="M40,69 L52,69 L52,77 L40,77 Z" fill="#5DBB63"/>
+    <path d="M50,67 L45,74 L49,74 L46,79 L54,71 L50,71 L53,67 Z" fill="#FFC83D"/>
+  </g>
+</svg>

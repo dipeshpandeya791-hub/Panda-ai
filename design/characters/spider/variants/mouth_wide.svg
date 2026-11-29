@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="spider_mouth_wide">
+  <g id="mouth">
+    <path d="M41,65 C42,76 54,76 55,65 Z" fill="#0B1020" stroke="#35E8FF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M51.4,70.8 C51.4,71.85 49.88,72.7 48,72.7 C46.12,72.7 44.6,71.85 44.6,70.8 C44.6,69.75 46.12,68.9 48,68.9 C49.88,68.9 51.4,69.75 51.4,70.8 Z" fill="#FF7A93"/>
+  </g>
+</svg>

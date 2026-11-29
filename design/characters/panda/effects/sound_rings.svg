@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="panda_effect_sound_rings">
+  <g id="effect_sound_rings">
+    <path d="M10,35 C6.25,37.5 6.25,42.5 10,45" fill="none" stroke="#4FA956" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M86,35 C89.75,37.5 89.75,42.5 86,45" fill="none" stroke="#4FA956" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10,31 C3.25,35.5 3.25,44.5 10,49" fill="none" stroke="#4FA956" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M86,31 C92.75,35.5 92.75,44.5 86,49" fill="none" stroke="#4FA956" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10,27 C0.25,33.5 0.25,46.5 10,53" fill="none" stroke="#4FA956" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M86,27 C95.75,33.5 95.75,46.5 86,53" fill="none" stroke="#4FA956" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

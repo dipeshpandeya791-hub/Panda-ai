@@ -1,0 +1,411 @@
+{
+  "viewBox": [
+    96,
+    96
+  ],
+  "defaultSkin": "neon",
+  "skins": [
+    "neon",
+    "frost",
+    "ninja",
+    "festival"
+  ],
+  "zOrder": [
+    "thread",
+    "web",
+    "leg_1_upper",
+    "leg_1_lower",
+    "leg_2_upper",
+    "leg_2_lower",
+    "leg_3_upper",
+    "leg_3_lower",
+    "leg_4_upper",
+    "leg_4_lower",
+    "leg_5_upper",
+    "leg_5_lower",
+    "leg_6_upper",
+    "leg_6_lower",
+    "leg_7_upper",
+    "leg_7_lower",
+    "leg_8_upper",
+    "leg_8_lower",
+    "body",
+    "head",
+    "eye_left",
+    "eye_right",
+    "pupil_left",
+    "pupil_right",
+    "eyelid_left",
+    "eyelid_right",
+    "mouth",
+    "accessories"
+  ],
+  "headGroup": [
+    "body",
+    "head",
+    "eye_left",
+    "eye_right",
+    "pupil_left",
+    "pupil_right",
+    "eyelid_left",
+    "eyelid_right",
+    "mouth",
+    "accessories"
+  ],
+  "pivots": {
+    "head": [
+      48,
+      52
+    ],
+    "body": [
+      48,
+      36
+    ],
+    "thread": [
+      48,
+      0
+    ],
+    "web": [
+      78,
+      78
+    ],
+    "mouth": [
+      48,
+      68
+    ],
+    "eyelid_left": [
+      38.5,
+      44
+    ],
+    "eyelid_right": [
+      57.5,
+      44
+    ],
+    "pupil_left": [
+      38.5,
+      55
+    ],
+    "pupil_right": [
+      57.5,
+      55
+    ],
+    "leg_1_upper": [
+      29,
+      60
+    ],
+    "leg_1_lower": [
+      14,
+      62
+    ],
+    "leg_2_upper": [
+      28,
+      54
+    ],
+    "leg_2_lower": [
+      9,
+      48
+    ],
+    "leg_3_upper": [
+      30,
+      47
+    ],
+    "leg_3_lower": [
+      12,
+      32
+    ],
+    "leg_4_upper": [
+      34,
+      40
+    ],
+    "leg_4_lower": [
+      20,
+      17
+    ],
+    "leg_5_upper": [
+      67,
+      60
+    ],
+    "leg_5_lower": [
+      82,
+      62
+    ],
+    "leg_6_upper": [
+      68,
+      54
+    ],
+    "leg_6_lower": [
+      87,
+      48
+    ],
+    "leg_7_upper": [
+      66,
+      47
+    ],
+    "leg_7_lower": [
+      84,
+      32
+    ],
+    "leg_8_upper": [
+      62,
+      40
+    ],
+    "leg_8_lower": [
+      76,
+      17
+    ]
+  },
+  "states": {
+    "idle": {},
+    "idle_blink": {
+      "lids": "closed"
+    },
+    "idle_look": {
+      "look": [
+        -2.4,
+        0
+      ]
+    },
+    "idle_dangle": {
+      "thread": true
+    },
+    "idle_spin_web": {
+      "web": true,
+      "look": [
+        2.2,
+        1.6
+      ]
+    },
+    "idle_yawn": {
+      "legs": {
+        "1": "up",
+        "5": "up"
+      },
+      "lids": "closed",
+      "mouth": "o"
+    },
+    "listening": {
+      "legs": {
+        "1": "raised",
+        "5": "raised"
+      },
+      "fx": [
+        "web_rings"
+      ]
+    },
+    "thinking": {
+      "legs": {
+        "1": "tap",
+        "5": "chin"
+      },
+      "look": [
+        1.6,
+        -2
+      ],
+      "tilt": -8,
+      "fx": [
+        "thinking_dots"
+      ]
+    },
+    "speaking": {
+      "mouth": "wide"
+    },
+    "working": {
+      "look": [
+        2.4,
+        1.8
+      ],
+      "shoot": true,
+      "fx": [
+        "hard_hat"
+      ]
+    },
+    "happy": {
+      "legs": {
+        "1": "up",
+        "5": "up"
+      },
+      "lids": "happy",
+      "mouth": "wide",
+      "tilt": -18,
+      "lift": -4,
+      "fx": [
+        "sparkles"
+      ]
+    },
+    "confused": {
+      "tangle": true,
+      "mouth": "wavy",
+      "look": [
+        1,
+        -1
+      ],
+      "fx": [
+        "question"
+      ]
+    },
+    "sad": {
+      "droop": true,
+      "lids": "half",
+      "mouth": "frown",
+      "look": [
+        0,
+        2
+      ]
+    },
+    "sleeping": {
+      "droop": true,
+      "lids": "closed",
+      "mouth": "small",
+      "dim": 0.72,
+      "fx": [
+        "zzz"
+      ]
+    },
+    "waking": {
+      "lids": "closed",
+      "lid_right": "half"
+    },
+    "back_online": {
+      "legs": {
+        "1": "up",
+        "5": "up"
+      },
+      "lids": "happy",
+      "mouth": "o",
+      "fx": [
+        "sparkles"
+      ]
+    },
+    "dancing": {
+      "legs": {
+        "1": "up",
+        "2": "tap"
+      },
+      "lids": "happy",
+      "mouth": "wide",
+      "tilt": 10,
+      "fx": [
+        "music_notes"
+      ]
+    },
+    "driving": {
+      "fx": [
+        "sunglasses"
+      ]
+    },
+    "cold": {
+      "legs": {
+        "1": "hug",
+        "5": "hug"
+      },
+      "lids": "half",
+      "mouth": "wavy",
+      "fx": [
+        "shiver"
+      ]
+    },
+    "hot": {
+      "droop": true,
+      "lids": "half",
+      "mouth": "o",
+      "fx": [
+        "sweat"
+      ]
+    },
+    "charging": {
+      "legs": {
+        "1": "hug",
+        "5": "hug"
+      },
+      "lids": "happy",
+      "fx": [
+        "battery"
+      ]
+    },
+    "birthday": {
+      "lids": "happy",
+      "mouth": "wide",
+      "fx": [
+        "party_hat",
+        "sparkles"
+      ]
+    },
+    "wave": {
+      "legs": {
+        "5": "up"
+      },
+      "mouth": "wide",
+      "fx": [
+        "wave_lines"
+      ]
+    },
+    "peek": {
+      "look": [
+        2.4,
+        0
+      ],
+      "shift": [
+        -46,
+        0
+      ]
+    },
+    "sneak_away": {
+      "look": [
+        -2.4,
+        0
+      ],
+      "mouth": "small",
+      "shift": [
+        50,
+        0
+      ],
+      "dim": 0.85
+    },
+    "giggle": {
+      "lids": "happy",
+      "mouth": "wide",
+      "tilt": -7
+    },
+    "hug": {
+      "legs": {
+        "1": "hug",
+        "5": "hug"
+      },
+      "lids": "happy",
+      "fx": [
+        "heart"
+      ]
+    },
+    "dizzy": {
+      "tangle": true,
+      "lids": "dizzy",
+      "mouth": "wavy",
+      "tilt": 10,
+      "fx": [
+        "dizzy_stars"
+      ]
+    },
+    "angry": {
+      "legs": {
+        "1": "up",
+        "5": "up"
+      },
+      "lids": "angry",
+      "mouth": "frown",
+      "fx": [
+        "anger_puff"
+      ]
+    },
+    "feeding": {
+      "legs": {
+        "5": "raised"
+      },
+      "lids": "happy",
+      "mouth": "o",
+      "fx": [
+        "firefly",
+        "heart"
+      ]
+    }
+  }
+}

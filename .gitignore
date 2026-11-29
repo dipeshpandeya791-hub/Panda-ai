@@ -24,6 +24,14 @@ misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
 
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+
 # Keystore files
 *.jks
 *.keystore

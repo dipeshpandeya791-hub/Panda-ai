@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="panda_effect_sunglasses">
+  <g id="effect_sunglasses">
+    <path d="M47.5,40 C47.5,44.42 42.58,48 36.5,48 C30.42,48 25.5,44.42 25.5,40 C25.5,35.58 30.42,32 36.5,32 C42.58,32 47.5,35.58 47.5,40 Z" fill="#2F4A73" stroke="#7CC6FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70.5,40 C70.5,44.42 65.58,48 59.5,48 C53.42,48 48.5,44.42 48.5,40 C48.5,35.58 53.42,32 59.5,32 C65.58,32 70.5,35.58 70.5,40 Z" fill="#2F4A73" stroke="#7CC6FE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46.5,38 L49.5,38" fill="none" stroke="#7CC6FE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30.5,39 L36,35" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    <path d="M53.5,39 L59,35" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="spider_eyelid_closed">
+  <g id="eyelid_left">
+    <path d="M47.7,54 C47.7,59.41 43.58,63.8 38.5,63.8 C33.42,63.8 29.3,59.41 29.3,54 C29.3,48.59 33.42,44.2 38.5,44.2 C43.58,44.2 47.7,48.59 47.7,54 Z" fill="#252E66"/>
+    <path d="M32,54 C35.25,59 41.75,59 45,54" fill="none" stroke="#35E8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="eyelid_right">
+    <path d="M66.7,54 C66.7,59.41 62.58,63.8 57.5,63.8 C52.42,63.8 48.3,59.41 48.3,54 C48.3,48.59 52.42,44.2 57.5,44.2 C62.58,44.2 66.7,48.59 66.7,54 Z" fill="#252E66"/>
+    <path d="M51,54 C54.25,59 60.75,59 64,54" fill="none" stroke="#35E8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" id="panda_effect_zzz">
+  <g id="effect_zzz">
+    <path d="M68,22 L73,22 L68,27 L73,27" fill="none" stroke="#4FA956" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M76,11 L83,11 L76,18 L83,18" fill="none" stroke="#4FA956" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M85,1 L94,1 L85,10 L94,10" fill="none" stroke="#4FA956" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
