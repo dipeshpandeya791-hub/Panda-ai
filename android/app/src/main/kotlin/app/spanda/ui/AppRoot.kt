@@ -5,7 +5,9 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -124,7 +126,12 @@ fun AppRoot(viewModel: MainViewModel) {
             }
         },
     ) { padding ->
-        NavHost(navigation, startDestination = Routes.HOME, modifier = Modifier.padding(padding)) {
+        // The app draws edge to edge, so it has to make room for the keyboard itself.
+        NavHost(
+            navigation,
+            startDestination = Routes.HOME,
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding).imePadding(),
+        ) {
             composable(Routes.HOME) {
                 HomeScreen(viewModel, onTalk = { talk() }, onSetup = { navigation.navigate(Routes.SETUP) })
             }

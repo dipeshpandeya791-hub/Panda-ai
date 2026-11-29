@@ -17,6 +17,8 @@ ACCESSIBILITY = f"{PACKAGE}/app.spanda.automation.SpandaAccessibilityService"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 results: list[tuple[str, bool]] = []
+# Set after a failed command so that left-over text cannot spoil the next one.
+reset_needed = [False]
 
 
 def adb(*args: str, timeout: int = 90) -> str:
@@ -101,10 +103,11 @@ def wait_for(pattern: str, seconds: int = 20) -> bool:
     """True when the pattern appears anywhere on the current screen, scrolling both ways."""
     end = time.time() + seconds
     step = 0
-    while time.time() < end:
+    # Look first, then work down the page and back up. Always finish at least one trip.
+    while step < 14 or time.time() < end:
         if re.search(pattern, screen_text(dump()), re.IGNORECASE):
             return True
-        swipe_page(up=step % 4 >= 2)
+        swipe_page(up=step % 12 < 6)
         step += 1
     return False
 
@@ -134,8 +137,15 @@ def go_home_tab() -> None:
     top()
 
 
+def keyboard_open() -> bool:
+    return "mInputShown=true" in shell("dumpsys input_method")
+
+
 def command(text: str) -> bool:
     """Types a command into the Home screen box and presses Send."""
+    if reset_needed[0]:
+        shell(f"am force-stop {PACKAGE}")
+        reset_needed[0] = False
     go_home_tab()
     field = find(lambda n: n.get("class") == "android.widget.EditText")
     if field is None:
@@ -143,16 +153,28 @@ def command(text: str) -> bool:
     tap(field)
     typed = text.replace(" ", "%s")
     shell(f"input text '{typed}'")
-    time.sleep(1)
-    sent = tap_text("Send", scrolls=0)
-    if "mInputShown=true" in shell("dumpsys input_method"):
+    # Slow emulators deliver the letters late, so wait until all of them are in the box.
+    arrived = False
+    for _ in range(8):
+        if any(n.get("class") == "android.widget.EditText" and text in label(n) for n in dump()):
+            arrived = True
+            break
+        time.sleep(1)
+    if not arrived:
+        print(f"      the box did not receive '{text}'", flush=True)
+    # The Send button must be reachable while the keyboard is open, as it is for a person.
+    keyboard = keyboard_open()
+    sent = arrived and tap_text("Send", scrolls=0)
+    if keyboard and keyboard_open():
         shell("input keyevent 4")
         time.sleep(1)
     return sent
 
 
 def says(name: str, text: str, expected: str) -> bool:
-    return check(f"{name} ('{text}')", command(text) and wait_for(expected))
+    ok = check(f"{name} ('{text}')", command(text) and wait_for(expected))
+    reset_needed[0] = not ok
+    return ok
 
 
 def overlay_frames() -> list[tuple[int, int, int, int]]:
