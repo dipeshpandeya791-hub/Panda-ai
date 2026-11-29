@@ -77,7 +77,7 @@ Results for any version are under the repository's **Actions** tab.
 
 | # | Feature | Status | Notes and proof |
 |---|---|---|---|
-| 42 | Read the screen | PARTLY | Emulator only proves it refuses its own screen. Reading another app is untested. |
+| 42 | Read the screen | PARTLY | Emulator: *screen reading says when screen control is off* and *screen reading refuses its own screen*. Reading another app is untested. |
 | 43 | Tap by name | UNTESTED | Risky buttons ask first. The confirmation shows the button name only, not the recipient or message. |
 | 44 | Scroll and swipe | UNTESTED |  |
 | 45 | Type text | UNTESTED | Refuses password, PIN, OTP and card boxes (rules are unit tested). |
@@ -117,7 +117,7 @@ Results for any version are under the repository's **Actions** tab.
 | # | Feature | Status | Notes and proof |
 |---|---|---|---|
 | 66 | Onboarding, health check, permissions | PARTLY | Health check and the Accessibility disclosure pass. Xiaomi steps are untested. No setup wizard. |
-| 67 | Confirmation and fingerprint | PARTLY | Confirm and Cancel pass for deleting notes, including typed "yes" not confirming. No fingerprint. |
+| 67 | Confirmation and fingerprint | PARTLY | Emulator: *deleting asks first*, *Cancel keeps the notes*, *Confirm deletes*. Unit tests: `onlyTheShownQuestionCanBeApproved`, `anOldTapCannotApproveANewQuestion`, `yesIsNotACommand`. No fingerprint. |
 | 68 | Encrypted keys and pairing | NOT BUILT | This version has no server and stores no keys. |
 | 69 | Export, import, diagnostics | PARTLY | Only *delete all my data* (passes). No export, import or crash screen. |
 | 70 | Automated build and release APK | PARTLY | Automated build and tests work. The APK is a test (debug) build, not a signed release. |

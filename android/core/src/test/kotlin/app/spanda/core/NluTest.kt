@@ -72,6 +72,13 @@ class NluTest {
         expect("find a nearby pharmacy", "find_nearby", "place" to "pharmacy")
     }
 
+    /** A typed or spoken "yes" must never run anything. Only the Confirm button approves. */
+    @Test fun yesIsNotACommand() {
+        listOf("yes", "Yes!", "yes please", "ok", "okay", "confirm", "Panda yes", "हो", "हाँ", "हजुर").forEach {
+            assertNull("for \"$it\"", engine.parse(it, listOf("Panda")))
+        }
+    }
+
     @Test fun hindi() {
         expect("यूट्यूब खोलो", "open_app", "app" to "यूट्यूब")
         expect("टॉर्च चालू करो", "flashlight", "state" to "on")

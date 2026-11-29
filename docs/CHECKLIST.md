@@ -9,6 +9,7 @@ Phone: Redmi 12 · Android version: ______ · MIUI/HyperOS version: ______
 |---|---|---|
 | | Install and open the app | Home screen with the Panda |
 | | Type `what is 15 percent of 800` | "The answer is 120." |
+| | Type a long sentence quickly in the box | No letters go missing, especially at the end |
 | | Tap **Talk**, say `tell me a joke` | Your words appear, then a joke |
 | | Settings → **Test voice** | You hear a sentence |
 | | Switch on the floating character, press Home | Panda floats; a notification shows |

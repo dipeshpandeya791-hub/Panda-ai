@@ -19,6 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 results: list[tuple[str, bool]] = []
 # Set after a failed command so that left-over text cannot spoil the next one.
 reset_needed = [False]
+# Problems that did not stop a check but must not go unnoticed.
+warnings: list[str] = []
 
 
 def adb(*args: str, timeout: int = 90) -> str:
@@ -165,21 +167,48 @@ def type_command(text: str) -> ET.Element | None:
             break
         time.sleep(1)
     time.sleep(2)
-    typed = text.replace(" ", "%s")
-    shell(f"input text '{typed}'")
-    # Slow emulators deliver the letters late, so wait until all of them are in the box.
-    arrived = False
-    for _ in range(8):
-        if any(n.get("class") == "android.widget.EditText" and text in label(n) for n in dump()):
-            arrived = True
-            break
-        time.sleep(1)
-    if not arrived:
-        print(f"      the box did not receive '{text}'", flush=True)
-        return None
+    sent = send_letters(text)
+    got = wait_for_box(text)
+    if got != text:
+        print(f"      typing stopped early: the box has '{got}' instead of '{text}'", flush=True)
+        report_typing(sent)
+        if not got or not text.startswith(got):
+            return None
+        # One more go for the missing end, reported as a warning so that it stays visible.
+        send_letters(text[len(got):])
+        if wait_for_box(text) != text:
+            return None
+        warnings.append(f"typing needed a second go: '{text}' stopped after '{got}'")
     # The Send button must be reachable while the keyboard is open, as it is for a person.
     buttons = [n for n in dump() if n.get("text") == "Send"]
     return buttons[0] if buttons else None
+
+
+def send_letters(text: str) -> str:
+    typed = text.replace(" ", "%s")
+    return shell(f"input text '{typed}'").strip()
+
+
+def wait_for_box(text: str) -> str:
+    """Slow emulators deliver letters late. Returns what the box holds after waiting."""
+    got = ""
+    for _ in range(8):
+        boxes = [n for n in dump() if n.get("class") == "android.widget.EditText"]
+        got = boxes[0].get("text", "") if boxes else ""
+        if got == text:
+            break
+        time.sleep(1)
+    return got
+
+
+def report_typing(sent: str) -> None:
+    boxes = [n for n in dump() if n.get("class") == "android.widget.EditText"]
+    print("      input said:", sent or "(nothing)")
+    print("      box focused:", boxes[0].get("focused") if boxes else "no box", "keyboard open:", keyboard_open())
+    wanted = re.compile(r"InputDispatcher|InputManager|[Dd]ropp|ANR in|Skipped \d+ frames|RemoteInputConnection")
+    for line in [x for x in adb("logcat", "-d", "-t", "1500").splitlines() if wanted.search(x)][-20:]:
+        print("      log:", line[:300])
+    sys.stdout.flush()
 
 
 def command(text: str) -> bool:
@@ -195,6 +224,27 @@ def says(name: str, text: str, expected: str) -> bool:
     ok = check(f"{name} ('{text}')", command(text) and wait_for(expected))
     reset_needed[0] = not ok
     return ok
+
+
+def send_with_screen_control(text: str) -> bool:
+    """Reading the screen from the test switches other accessibility services off. So the
+    command is typed first, screen control is switched on, and Send is pressed by position."""
+    shell("settings delete secure enabled_accessibility_services")
+    button = type_command(text)
+    if button is None:
+        return False
+    shell(f"settings put secure enabled_accessibility_services {ACCESSIBILITY}")
+    shell("settings put secure accessibility_enabled 1")
+    time.sleep(8)
+    x, y = center(button)
+    shell(f"input tap {x} {y}")
+    time.sleep(5)
+    return True
+
+
+def print_accessibility() -> None:
+    found = re.findall(r".*(?:Bound|Enabled|Binding|Crashed) services.*", shell("dumpsys accessibility"))
+    print("      accessibility:", " ".join(found)[:600])
 
 
 def overlay_frames() -> list[tuple[int, int, int, int]]:
@@ -245,12 +295,12 @@ def run_checks(apk: str) -> None:
     says("deleting asks first", "delete my notes", r"Delete\?.*Cancel.*|Cancel.*Delete\?")
     check("Cancel keeps the notes", tap_text("Cancel", scrolls=0) and wait_for(r"Nothing was done"))
     says("note is still there", "read my notes", r"\| water the plants")
-    says("typing yes does not confirm", "delete my notes", r"Delete\?")
+    says("a second delete request asks again", "delete my notes", r"Delete\?")
     check("Confirm deletes", tap_text("Confirm", scrolls=0) and wait_for(r"\| Deleted\."))
     says("weather is blocked while online features are off", "weather in Kathmandu",
-         r"Online features are off|offline")
+         r"Online features are off")
     says("volume", "volume up", r"Media volume is \d+ percent")
-    says("screen reading refuses its own screen", "read my screen", r"Screen control is off|my own screen")
+    says("screen reading says when screen control is off", "read my screen", r"Screen control is off")
     says("unknown request is admitted", "make me a sandwich", r"don.t understand")
 
     check("open an app by name", command("open settings") and (time.sleep(3) or "com.android.settings" in focus()))
@@ -325,19 +375,13 @@ def run_checks(apk: str) -> None:
     time.sleep(80)
     check("reminder notification arrives", "drink water" in shell("dumpsys notification --noredact"))
 
-    # Screen control: only global actions can be driven from here.
-    button = type_command("go home")
-    shell(f"settings put secure enabled_accessibility_services {ACCESSIBILITY}")
-    shell("settings put secure accessibility_enabled 1")
-    time.sleep(8)
-    if button is not None:
-        x, y = center(button)
-        shell(f"input tap {x} {y}")
-    time.sleep(5)
-    left_app = button is not None and PACKAGE not in focus()
-    if not check("screen control performs 'go home'", left_app):
-        print("      accessibility:", " ".join(re.findall(r".*(?:Bound|Enabled|Binding|Crashed) services.*",
-                                                           shell("dumpsys accessibility")))[:600])
+    # Screen control. Only global actions and the own-screen refusal can be checked from here.
+    sent = send_with_screen_control("go home")
+    if not check("screen control performs 'go home'", sent and PACKAGE not in focus()):
+        print_accessibility()
+    sent = send_with_screen_control("read my screen")
+    if not check("screen reading refuses its own screen", sent and wait_for(r"my own screen")):
+        print_accessibility()
 
     # History shows only action names.
     go_home_tab()
@@ -366,6 +410,8 @@ def main() -> int:
         print(f"\n{len(results) - len(failed)} of {len(results)} checks passed")
         for name in failed:
             print("  failed:", name)
+        for warning in warnings:
+            print(f"::warning::{warning}")
     return 1 if failed or not results else 0
 
 
