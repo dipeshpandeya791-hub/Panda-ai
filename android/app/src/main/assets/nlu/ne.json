@@ -1,0 +1,308 @@
+{
+ "language": "ne",
+ "fillers": [
+  "^(?:कृपया)\\s+"
+ ],
+ "rules": [
+  {
+   "tool": "assistant_control",
+   "args": {
+    "action": "stop"
+   },
+   "patterns": [
+    "रोक",
+    "रोक्नुहोस्",
+    "बन्द गर सबै"
+   ]
+  },
+  {
+   "tool": "assistant_control",
+   "args": {
+    "action": "sleep"
+   },
+   "patterns": [
+    "सुत",
+    "सुत्नुहोस्"
+   ]
+  },
+  {
+   "tool": "repeat_last",
+   "patterns": [
+    "फेरि गर"
+   ]
+  },
+  {
+   "tool": "chat",
+   "args": {
+    "topic": "identity"
+   },
+   "patterns": [
+    "तिमी को हौ",
+    "तिम्रो नाम के हो"
+   ]
+  },
+  {
+   "tool": "joke",
+   "patterns": [
+    "[एउटा] (जोक|चुट्किला) सुनाऊ"
+   ]
+  },
+  {
+   "tool": "tell_time",
+   "args": {
+    "what": "time"
+   },
+   "patterns": [
+    "(समय|टाइम) कति (भयो|भो)",
+    "कति बज्यो"
+   ]
+  },
+  {
+   "tool": "tell_time",
+   "args": {
+    "what": "date"
+   },
+   "patterns": [
+    "आज कति गते [हो]"
+   ]
+  },
+  {
+   "tool": "flashlight",
+   "args": {
+    "state": "on"
+   },
+   "patterns": [
+    "(टर्च|टर्चलाइट|बत्ती) (बाल|बाल्नुहोस्|खोल|अन गर)"
+   ]
+  },
+  {
+   "tool": "flashlight",
+   "args": {
+    "state": "off"
+   },
+   "patterns": [
+    "(टर्च|टर्चलाइट|बत्ती) (निभाऊ|निभाउ|बन्द गर|अफ गर)"
+   ]
+  },
+  {
+   "tool": "volume",
+   "args": {
+    "action": "up"
+   },
+   "patterns": [
+    "(आवाज|भोल्युम) (बढाऊ|बढाउ|ठूलो गर)"
+   ]
+  },
+  {
+   "tool": "volume",
+   "args": {
+    "action": "down"
+   },
+   "patterns": [
+    "(आवाज|भोल्युम) (घटाऊ|घटाउ|सानो गर)"
+   ]
+  },
+  {
+   "tool": "media",
+   "args": {
+    "action": "pause"
+   },
+   "patterns": [
+    "(गीत|म्युजिक|भिडियो) (रोक|बन्द गर)"
+   ]
+  },
+  {
+   "tool": "media",
+   "args": {
+    "action": "play"
+   },
+   "patterns": [
+    "(गीत|म्युजिक|भिडियो) (बजाऊ|बजाउ|चलाऊ|चलाउ)"
+   ]
+  },
+  {
+   "tool": "media",
+   "args": {
+    "action": "next"
+   },
+   "patterns": [
+    "अर्को (गीत|भिडियो)"
+   ]
+  },
+  {
+   "tool": "open_panel",
+   "args": {
+    "panel": "wifi"
+   },
+   "patterns": [
+    "वाईफाई (अन गर|बन्द गर|खोल)"
+   ]
+  },
+  {
+   "tool": "open_panel",
+   "args": {
+    "panel": "bluetooth"
+   },
+   "patterns": [
+    "ब्लुटुथ (अन गर|बन्द गर|खोल)"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "back"
+   },
+   "patterns": [
+    "पछाडि जाऊ",
+    "पछि जाऊ"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "home"
+   },
+   "patterns": [
+    "होममा जाऊ"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "screenshot"
+   },
+   "patterns": [
+    "स्क्रिनसट (लेऊ|लिनुहोस्|खिच)"
+   ]
+  },
+  {
+   "tool": "read_screen",
+   "patterns": [
+    "स्क्रिनमा के छ",
+    "स्क्रिन पढ"
+   ]
+  },
+  {
+   "tool": "read_notifications",
+   "patterns": [
+    "[मेरो] नोटिफिकेसन (पढ|सुनाऊ)"
+   ]
+  },
+  {
+   "tool": "phone_status",
+   "args": {
+    "topic": "battery"
+   },
+   "patterns": [
+    "ब्याट्री [कति छ]"
+   ]
+  },
+  {
+   "tool": "read_notes",
+   "patterns": [
+    "[मेरो] नोट (पढ|सुनाऊ)"
+   ]
+  },
+  {
+   "tool": "add_note",
+   "patterns": [
+    "नोट (लेख|गर) {text}"
+   ]
+  },
+  {
+   "tool": "add_reminder",
+   "patterns": [
+    "{duration} (मा|पछि) {text} सम्झाऊ",
+    "मलाई {duration} (मा|पछि) {text} सम्झाऊ"
+   ]
+  },
+  {
+   "tool": "set_timer",
+   "patterns": [
+    "{duration} को टाइमर (लगाऊ|लगाउ|राख)"
+   ]
+  },
+  {
+   "tool": "set_alarm",
+   "patterns": [
+    "{time} को अलार्म (लगाऊ|लगाउ|राख)"
+   ]
+  },
+  {
+   "tool": "whatsapp_message",
+   "patterns": [
+    "{contact} (लाई) (व्हाट्सएप|ह्वाट्सएप) [मा] (मेसेज|सन्देश) (पठाऊ|पठाउ|गर) {text}"
+   ]
+  },
+  {
+   "tool": "send_sms",
+   "patterns": [
+    "{contact} लाई (मेसेज|सन्देश|एसएमएस) (पठाऊ|पठाउ|गर) {text}"
+   ]
+  },
+  {
+   "tool": "call_contact",
+   "patterns": [
+    "{contact} लाई (कल|फोन) (गर|गर्नुहोस्|लगाऊ|लगाउ)"
+   ]
+  },
+  {
+   "tool": "navigate",
+   "patterns": [
+    "{place} जाने बाटो (देखाऊ|देखाउ)"
+   ]
+  },
+  {
+   "tool": "weather",
+   "patterns": [
+    "{city} (को|मा) मौसम [कस्तो छ]"
+   ]
+  },
+  {
+   "tool": "weather",
+   "patterns": [
+    "[आजको] मौसम [कस्तो छ]",
+    "आज मौसम कस्तो छ"
+   ]
+  },
+  {
+   "tool": "wikipedia",
+   "patterns": [
+    "{query} (को हो|के हो|को बारेमा भन)"
+   ]
+  },
+  {
+   "tool": "open_camera",
+   "args": {
+    "mode": "photo"
+   },
+   "patterns": [
+    "फोटो (खिच|खिच्नुहोस्|लेऊ)"
+   ]
+  },
+  {
+   "tool": "scroll",
+   "args": {
+    "direction": "down"
+   },
+   "patterns": [
+    "तल स्क्रोल गर"
+   ]
+  },
+  {
+   "tool": "scroll",
+   "args": {
+    "direction": "up"
+   },
+   "patterns": [
+    "माथि स्क्रोल गर"
+   ]
+  },
+  {
+   "tool": "open_app",
+   "patterns": [
+    "{app} (खोल|खोल्नुहोस्|ओपन गर|चलाऊ|चलाउ)"
+   ]
+  }
+ ]
+}

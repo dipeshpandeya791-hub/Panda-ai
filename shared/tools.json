@@ -1,0 +1,417 @@
+{
+ "version": 1,
+ "tools": [
+  {
+   "name": "assistant_control",
+   "title": "Stop, sleep or hide",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "action"
+   ],
+   "example": "Panda stop"
+  },
+  {
+   "name": "repeat_last",
+   "title": "Do that again",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [],
+   "example": "do that again"
+  },
+  {
+   "name": "chat",
+   "title": "Small talk and help",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "topic"
+   ],
+   "example": "what can you do"
+  },
+  {
+   "name": "joke",
+   "title": "Tell a joke",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [],
+   "example": "tell me a joke"
+  },
+  {
+   "name": "tell_time",
+   "title": "Time and date",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "what"
+   ],
+   "example": "what time is it"
+  },
+  {
+   "name": "calculate",
+   "title": "Calculator",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "expression"
+   ],
+   "example": "what is 15 percent of 800"
+  },
+  {
+   "name": "convert_units",
+   "title": "Unit converter",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "amount",
+    "from",
+    "to"
+   ],
+   "example": "convert 10 km to miles"
+  },
+  {
+   "name": "open_app",
+   "title": "Open an app",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "app"
+   ],
+   "example": "open YouTube"
+  },
+  {
+   "name": "flashlight",
+   "title": "Flashlight",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "state"
+   ],
+   "example": "turn on the flashlight"
+  },
+  {
+   "name": "volume",
+   "title": "Volume",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "action"
+   ],
+   "example": "volume up"
+  },
+  {
+   "name": "brightness",
+   "title": "Brightness",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "action"
+   ],
+   "example": "set brightness to 40"
+  },
+  {
+   "name": "media",
+   "title": "Music and video controls",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "action"
+   ],
+   "example": "pause the music"
+  },
+  {
+   "name": "open_panel",
+   "title": "Wi-Fi, Bluetooth and other panels",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "panel"
+   ],
+   "example": "turn on Wi-Fi"
+  },
+  {
+   "name": "phone_status",
+   "title": "Battery, storage, memory, network",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "topic"
+   ],
+   "example": "battery status"
+  },
+  {
+   "name": "set_alarm",
+   "title": "Set an alarm",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "time"
+   ],
+   "example": "set an alarm for 7 am"
+  },
+  {
+   "name": "set_timer",
+   "title": "Set a timer",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "duration"
+   ],
+   "example": "set a timer for 5 minutes"
+  },
+  {
+   "name": "add_reminder",
+   "title": "Add a reminder",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "text"
+   ],
+   "example": "remind me in 10 minutes to drink water"
+  },
+  {
+   "name": "list_reminders",
+   "title": "List reminders",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [],
+   "example": "what are my reminders"
+  },
+  {
+   "name": "cancel_reminders",
+   "title": "Delete all reminders",
+   "risk": "high",
+   "requires": "OFFLINE",
+   "args": [],
+   "example": "delete all reminders"
+  },
+  {
+   "name": "add_note",
+   "title": "Save a note",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "text"
+   ],
+   "example": "take a note buy a charger"
+  },
+  {
+   "name": "read_notes",
+   "title": "Read notes",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [],
+   "example": "read my notes"
+  },
+  {
+   "name": "delete_notes",
+   "title": "Delete all notes",
+   "risk": "high",
+   "requires": "OFFLINE",
+   "args": [],
+   "example": "delete all notes"
+  },
+  {
+   "name": "add_list_item",
+   "title": "Shopping and to-do lists",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "item",
+    "list"
+   ],
+   "example": "add milk to my shopping list"
+  },
+  {
+   "name": "read_list",
+   "title": "Read a list",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "list"
+   ],
+   "example": "read my shopping list"
+  },
+  {
+   "name": "clear_list",
+   "title": "Clear a list",
+   "risk": "high",
+   "requires": "OFFLINE",
+   "args": [
+    "list"
+   ],
+   "example": "clear my shopping list"
+  },
+  {
+   "name": "call_contact",
+   "title": "Call a contact",
+   "risk": "high",
+   "requires": "OFFLINE",
+   "args": [
+    "contact"
+   ],
+   "example": "call Mum"
+  },
+  {
+   "name": "dial_number",
+   "title": "Call a number",
+   "risk": "high",
+   "requires": "OFFLINE",
+   "args": [
+    "number"
+   ],
+   "example": "call 9800000000"
+  },
+  {
+   "name": "send_sms",
+   "title": "Send an SMS",
+   "risk": "high",
+   "requires": "OFFLINE",
+   "args": [
+    "contact",
+    "text"
+   ],
+   "example": "send a text to Alex saying I'll be late"
+  },
+  {
+   "name": "whatsapp_message",
+   "title": "WhatsApp message",
+   "risk": "medium",
+   "requires": "INTERNET",
+   "args": [
+    "contact",
+    "text"
+   ],
+   "example": "message Alex on WhatsApp saying I'll be late"
+  },
+  {
+   "name": "navigate",
+   "title": "Navigate",
+   "risk": "low",
+   "requires": "INTERNET",
+   "args": [
+    "place"
+   ],
+   "example": "navigate to Pokhara"
+  },
+  {
+   "name": "find_nearby",
+   "title": "Find nearby places",
+   "risk": "low",
+   "requires": "INTERNET",
+   "args": [
+    "place"
+   ],
+   "example": "find a nearby pharmacy"
+  },
+  {
+   "name": "web_search",
+   "title": "Web search",
+   "risk": "low",
+   "requires": "INTERNET",
+   "args": [
+    "query"
+   ],
+   "example": "search for Mount Everest"
+  },
+  {
+   "name": "youtube_search",
+   "title": "YouTube search",
+   "risk": "low",
+   "requires": "INTERNET",
+   "args": [
+    "query"
+   ],
+   "example": "play lo-fi music on YouTube"
+  },
+  {
+   "name": "weather",
+   "title": "Weather",
+   "risk": "low",
+   "requires": "INTERNET",
+   "args": [],
+   "example": "weather in Kathmandu"
+  },
+  {
+   "name": "wikipedia",
+   "title": "Wikipedia answers",
+   "risk": "low",
+   "requires": "INTERNET",
+   "args": [
+    "query"
+   ],
+   "example": "who is Albert Einstein"
+  },
+  {
+   "name": "open_camera",
+   "title": "Camera",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "mode"
+   ],
+   "example": "take a photo"
+  },
+  {
+   "name": "read_notifications",
+   "title": "Read notifications",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [],
+   "example": "read my notifications"
+  },
+  {
+   "name": "screen_action",
+   "title": "Back, home, screenshot and more",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "action"
+   ],
+   "example": "go back",
+   "accessibility": true
+  },
+  {
+   "name": "scroll",
+   "title": "Scroll and swipe",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "direction"
+   ],
+   "example": "scroll down",
+   "accessibility": true
+  },
+  {
+   "name": "tap_text",
+   "title": "Tap something on screen",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "target"
+   ],
+   "example": "tap Search",
+   "accessibility": true
+  },
+  {
+   "name": "type_text",
+   "title": "Type into a text box",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [
+    "text"
+   ],
+   "example": "type hello there",
+   "accessibility": true
+  },
+  {
+   "name": "read_screen",
+   "title": "Read the screen",
+   "risk": "low",
+   "requires": "OFFLINE",
+   "args": [],
+   "example": "what's on my screen",
+   "accessibility": true
+  }
+ ]
+}

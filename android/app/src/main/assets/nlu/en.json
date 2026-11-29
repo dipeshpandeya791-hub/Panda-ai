@@ -1,0 +1,750 @@
+{
+ "language": "en",
+ "fillers": [
+  "^(?:please|can you|could you|would you|i want you to|will you)\\s+"
+ ],
+ "rules": [
+  {
+   "tool": "assistant_control",
+   "args": {
+    "action": "stop"
+   },
+   "patterns": [
+    "stop",
+    "stop it",
+    "stop everything",
+    "cancel",
+    "cancel that",
+    "abort",
+    "be quiet",
+    "shut up"
+   ]
+  },
+  {
+   "tool": "assistant_control",
+   "args": {
+    "action": "sleep"
+   },
+   "patterns": [
+    "[go to] sleep",
+    "good night panda",
+    "sleep now"
+   ]
+  },
+  {
+   "tool": "assistant_control",
+   "args": {
+    "action": "hide"
+   },
+   "patterns": [
+    "hide",
+    "hide yourself",
+    "go away"
+   ]
+  },
+  {
+   "tool": "repeat_last",
+   "patterns": [
+    "do that again",
+    "repeat that",
+    "again",
+    "do it again"
+   ]
+  },
+  {
+   "tool": "chat",
+   "args": {
+    "topic": "greeting"
+   },
+   "patterns": [
+    "(hello|hi|hey|namaste|good morning|good afternoon|good evening) [there]"
+   ]
+  },
+  {
+   "tool": "chat",
+   "args": {
+    "topic": "identity"
+   },
+   "patterns": [
+    "who are you",
+    "what is your name",
+    "what's your name"
+   ]
+  },
+  {
+   "tool": "chat",
+   "args": {
+    "topic": "how_are_you"
+   },
+   "patterns": [
+    "how are you [doing]"
+   ]
+  },
+  {
+   "tool": "chat",
+   "args": {
+    "topic": "thanks"
+   },
+   "patterns": [
+    "thank you [so much]",
+    "thanks [a lot]"
+   ]
+  },
+  {
+   "tool": "chat",
+   "args": {
+    "topic": "help"
+   },
+   "patterns": [
+    "help",
+    "what can you do",
+    "show commands"
+   ]
+  },
+  {
+   "tool": "joke",
+   "patterns": [
+    "[tell me] [a] joke",
+    "make me laugh"
+   ]
+  },
+  {
+   "tool": "tell_time",
+   "args": {
+    "what": "time"
+   },
+   "patterns": [
+    "what time is it [now]",
+    "what is the time [now]",
+    "what's the time [now]",
+    "tell me the time"
+   ]
+  },
+  {
+   "tool": "tell_time",
+   "args": {
+    "what": "date"
+   },
+   "patterns": [
+    "what is (the date|today's date)",
+    "what's (the date|today's date) [today]",
+    "what day is it [today]",
+    "what is the date today"
+   ]
+  },
+  {
+   "tool": "flashlight",
+   "args": {
+    "state": "on"
+   },
+   "patterns": [
+    "(turn|switch) on [the] (flashlight|torch)",
+    "(turn|switch) [the] (flashlight|torch) on",
+    "(flashlight|torch) on"
+   ]
+  },
+  {
+   "tool": "flashlight",
+   "args": {
+    "state": "off"
+   },
+   "patterns": [
+    "(turn|switch) off [the] (flashlight|torch)",
+    "(turn|switch) [the] (flashlight|torch) off",
+    "(flashlight|torch) off"
+   ]
+  },
+  {
+   "tool": "volume",
+   "args": {
+    "action": "up"
+   },
+   "patterns": [
+    "[turn] [the] volume up",
+    "(increase|raise) [the] volume",
+    "turn up [the] volume",
+    "louder"
+   ]
+  },
+  {
+   "tool": "volume",
+   "args": {
+    "action": "down"
+   },
+   "patterns": [
+    "[turn] [the] volume down",
+    "(decrease|lower|reduce) [the] volume",
+    "turn down [the] volume",
+    "quieter"
+   ]
+  },
+  {
+   "tool": "volume",
+   "args": {
+    "action": "mute"
+   },
+   "patterns": [
+    "mute [the] [volume|phone|media]"
+   ]
+  },
+  {
+   "tool": "volume",
+   "args": {
+    "action": "max"
+   },
+   "patterns": [
+    "[set] [the] volume [to] max",
+    "[set] [the] volume to maximum",
+    "full volume"
+   ]
+  },
+  {
+   "tool": "volume",
+   "args": {
+    "action": "set"
+   },
+   "patterns": [
+    "set [the] volume to {level} [percent]",
+    "volume {level} percent"
+   ]
+  },
+  {
+   "tool": "brightness",
+   "args": {
+    "action": "set"
+   },
+   "patterns": [
+    "set [the] brightness to {level} [percent]",
+    "brightness {level} percent"
+   ]
+  },
+  {
+   "tool": "brightness",
+   "args": {
+    "action": "up"
+   },
+   "patterns": [
+    "(increase|raise) [the] brightness",
+    "brightness up",
+    "brighter"
+   ]
+  },
+  {
+   "tool": "brightness",
+   "args": {
+    "action": "down"
+   },
+   "patterns": [
+    "(decrease|lower|reduce) [the] brightness",
+    "brightness down",
+    "dimmer"
+   ]
+  },
+  {
+   "tool": "media",
+   "args": {
+    "action": "pause"
+   },
+   "patterns": [
+    "(pause|stop) [the] (music|video|song|media)",
+    "pause"
+   ]
+  },
+  {
+   "tool": "media",
+   "args": {
+    "action": "play"
+   },
+   "patterns": [
+    "(play|resume|continue) [the] (music|video|song|media)",
+    "resume",
+    "play"
+   ]
+  },
+  {
+   "tool": "media",
+   "args": {
+    "action": "next"
+   },
+   "patterns": [
+    "next (song|track|video)",
+    "skip [this] [song|track]"
+   ]
+  },
+  {
+   "tool": "media",
+   "args": {
+    "action": "previous"
+   },
+   "patterns": [
+    "previous (song|track|video)",
+    "go to [the] previous (song|track|video)"
+   ]
+  },
+  {
+   "tool": "open_panel",
+   "args": {
+    "panel": "wifi"
+   },
+   "patterns": [
+    "((turn|switch) (on|off)|open|toggle|show) [the] (wi-fi|wifi|wi fi) [settings]",
+    "(wi-fi|wifi) (on|off|settings)"
+   ]
+  },
+  {
+   "tool": "open_panel",
+   "args": {
+    "panel": "bluetooth"
+   },
+   "patterns": [
+    "((turn|switch) (on|off)|open|toggle|show) [the] bluetooth [settings]",
+    "bluetooth (on|off|settings)"
+   ]
+  },
+  {
+   "tool": "open_panel",
+   "args": {
+    "panel": "hotspot"
+   },
+   "patterns": [
+    "((turn|switch) (on|off)|open|toggle|show) [the] (mobile hotspot|hotspot) [settings]",
+    "hotspot (on|off|settings)"
+   ]
+  },
+  {
+   "tool": "open_panel",
+   "args": {
+    "panel": "airplane"
+   },
+   "patterns": [
+    "((turn|switch) (on|off)|open|toggle|show) [the] (airplane|aeroplane|flight) mode [settings]",
+    "(airplane|aeroplane|flight) mode (on|off)"
+   ]
+  },
+  {
+   "tool": "open_panel",
+   "args": {
+    "panel": "location"
+   },
+   "patterns": [
+    "((turn|switch) (on|off)|open|toggle|show) [the] (location|gps) [settings]"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "back"
+   },
+   "patterns": [
+    "[go] back"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "home"
+   },
+   "patterns": [
+    "go home",
+    "go to [the] home [screen]",
+    "home screen"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "recents"
+   },
+   "patterns": [
+    "[show|open] recent apps",
+    "show recents",
+    "recents"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "notifications"
+   },
+   "patterns": [
+    "(show|open|pull down) [the] notification (shade|panel|bar)",
+    "open notifications"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "quick_settings"
+   },
+   "patterns": [
+    "(show|open) quick settings"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "screenshot"
+   },
+   "patterns": [
+    "take [a] screenshot",
+    "screenshot"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "lock"
+   },
+   "patterns": [
+    "lock [the] (screen|phone)"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "power_menu"
+   },
+   "patterns": [
+    "[open|show] [the] power menu"
+   ]
+  },
+  {
+   "tool": "screen_action",
+   "args": {
+    "action": "split_screen"
+   },
+   "patterns": [
+    "[open|toggle] split screen"
+   ]
+  },
+  {
+   "tool": "scroll",
+   "patterns": [
+    "(scroll|swipe) {direction}"
+   ]
+  },
+  {
+   "tool": "read_screen",
+   "patterns": [
+    "what is on (my|the) screen",
+    "what's on (my|the) screen",
+    "read [the|my] screen"
+   ]
+  },
+  {
+   "tool": "read_notifications",
+   "patterns": [
+    "read [my] [new] notifications",
+    "what are my notifications",
+    "any [new] notifications"
+   ]
+  },
+  {
+   "tool": "phone_status",
+   "args": {
+    "topic": "battery"
+   },
+   "patterns": [
+    "[what is [my|the]] battery [status|level|percentage]",
+    "how much battery [is left|do i have]"
+   ]
+  },
+  {
+   "tool": "phone_status",
+   "args": {
+    "topic": "storage"
+   },
+   "patterns": [
+    "[check] [my] storage [status]",
+    "how much (storage|space) [is left|do i have]"
+   ]
+  },
+  {
+   "tool": "phone_status",
+   "args": {
+    "topic": "memory"
+   },
+   "patterns": [
+    "[check] [my] (memory|ram) [status]"
+   ]
+  },
+  {
+   "tool": "phone_status",
+   "args": {
+    "topic": "network"
+   },
+   "patterns": [
+    "[check] [my] (network|internet) [status]",
+    "am i online"
+   ]
+  },
+  {
+   "tool": "phone_status",
+   "args": {
+    "topic": "all"
+   },
+   "patterns": [
+    "phone status",
+    "how is my phone"
+   ]
+  },
+  {
+   "tool": "delete_notes",
+   "patterns": [
+    "(delete|clear|erase|remove) [all] [my] notes"
+   ]
+  },
+  {
+   "tool": "read_notes",
+   "patterns": [
+    "(read|show) [me] [my] notes",
+    "what are my notes"
+   ]
+  },
+  {
+   "tool": "add_note",
+   "patterns": [
+    "(take|make|save|add) [a] note [that|saying|:] {text}",
+    "note down {text}"
+   ]
+  },
+  {
+   "tool": "clear_list",
+   "args": {
+    "list": "shopping"
+   },
+   "patterns": [
+    "(clear|delete|empty) [my|the] shopping list"
+   ]
+  },
+  {
+   "tool": "clear_list",
+   "args": {
+    "list": "todo"
+   },
+   "patterns": [
+    "(clear|delete|empty) [my|the] (to-do|todo|to do) list"
+   ]
+  },
+  {
+   "tool": "read_list",
+   "args": {
+    "list": "shopping"
+   },
+   "patterns": [
+    "(read|show) [me] [my|the] shopping list",
+    "what is on [my|the] shopping list"
+   ]
+  },
+  {
+   "tool": "read_list",
+   "args": {
+    "list": "todo"
+   },
+   "patterns": [
+    "(read|show) [me] [my|the] (to-do|todo|to do) list",
+    "what is on [my|the] (to-do|todo|to do) list"
+   ]
+  },
+  {
+   "tool": "add_list_item",
+   "args": {
+    "list": "shopping"
+   },
+   "patterns": [
+    "add {item} to [my|the] shopping list"
+   ]
+  },
+  {
+   "tool": "add_list_item",
+   "args": {
+    "list": "todo"
+   },
+   "patterns": [
+    "add {item} to [my|the] (to-do|todo|to do) list"
+   ]
+  },
+  {
+   "tool": "cancel_reminders",
+   "patterns": [
+    "(delete|cancel|clear|remove) [all] [my] reminders"
+   ]
+  },
+  {
+   "tool": "list_reminders",
+   "patterns": [
+    "(read|show|list) [me] [my] reminders",
+    "what are my reminders"
+   ]
+  },
+  {
+   "tool": "add_reminder",
+   "patterns": [
+    "remind me in {duration} to {text}",
+    "remind me to {text} in {duration}",
+    "remind me after {duration} to {text}"
+   ]
+  },
+  {
+   "tool": "add_reminder",
+   "patterns": [
+    "remind me at {time} to {text}",
+    "remind me to {text} at {time}"
+   ]
+  },
+  {
+   "tool": "set_timer",
+   "patterns": [
+    "(set|start) [a] timer (for|of) {duration}",
+    "(set|start) [a] {duration} timer",
+    "timer for {duration}"
+   ]
+  },
+  {
+   "tool": "set_alarm",
+   "patterns": [
+    "(set|create) [an] alarm (for|at) {time}",
+    "wake me [up] at {time}",
+    "alarm (for|at) {time}"
+   ]
+  },
+  {
+   "tool": "whatsapp_message",
+   "patterns": [
+    "(send [a]) whatsapp [message] to {contact} (saying|that|:) {text}",
+    "(message|text) {contact} on whatsapp [saying|that|:] {text}",
+    "whatsapp {contact} (saying|that|:) {text}",
+    "send {contact} a whatsapp [message] (saying|that|:) {text}"
+   ]
+  },
+  {
+   "tool": "send_sms",
+   "patterns": [
+    "send [a|an] (sms|text|message|text message) to {contact} (saying|that|:) {text}",
+    "(sms|text|message) {contact} (saying|that|:) {text}"
+   ]
+  },
+  {
+   "tool": "dial_number",
+   "patterns": [
+    "(call|dial|phone) {number}"
+   ]
+  },
+  {
+   "tool": "call_contact",
+   "patterns": [
+    "(call|phone|ring) {contact}",
+    "make a call to {contact}"
+   ]
+  },
+  {
+   "tool": "find_nearby",
+   "patterns": [
+    "(find|show) [me] [a|the] (nearby|nearest) {place}",
+    "find [a|an] {place} (nearby|near me)"
+   ]
+  },
+  {
+   "tool": "navigate",
+   "patterns": [
+    "(navigate|directions|take me|drive) to {place}",
+    "get directions to {place}"
+   ]
+  },
+  {
+   "tool": "youtube_search",
+   "patterns": [
+    "(play|search|find) {query} on youtube",
+    "search youtube for {query}",
+    "youtube {query}"
+   ]
+  },
+  {
+   "tool": "weather",
+   "patterns": [
+    "[what is|what's|how is|how's] [the] weather (in|at|for) {city} [today]"
+   ]
+  },
+  {
+   "tool": "weather",
+   "patterns": [
+    "[what is|what's|how is|how's] [the] weather [like] [today]",
+    "weather forecast"
+   ]
+  },
+  {
+   "tool": "convert_units",
+   "patterns": [
+    "convert {amount} {from} (to|into) {to}",
+    "[what is] {amount} {from} in {to}"
+   ]
+  },
+  {
+   "tool": "calculate",
+   "patterns": [
+    "(calculate|what is|what's|how much is) {expression}"
+   ]
+  },
+  {
+   "tool": "wikipedia",
+   "patterns": [
+    "(who|what) (is|was|are) {query}",
+    "tell me about {query}",
+    "wikipedia {query}"
+   ]
+  },
+  {
+   "tool": "web_search",
+   "patterns": [
+    "(search|google) [the web] [for] {query}",
+    "look up {query}"
+   ]
+  },
+  {
+   "tool": "open_camera",
+   "args": {
+    "mode": "selfie"
+   },
+   "patterns": [
+    "take [a] selfie"
+   ]
+  },
+  {
+   "tool": "open_camera",
+   "args": {
+    "mode": "photo"
+   },
+   "patterns": [
+    "(take|click) [a] (photo|picture)"
+   ]
+  },
+  {
+   "tool": "open_camera",
+   "args": {
+    "mode": "video"
+   },
+   "patterns": [
+    "(record|take|shoot) [a] video"
+   ]
+  },
+  {
+   "tool": "tap_text",
+   "patterns": [
+    "(tap|click|press) [on] {target}"
+   ]
+  },
+  {
+   "tool": "type_text",
+   "patterns": [
+    "type {text}",
+    "write down {text}"
+   ]
+  },
+  {
+   "tool": "open_app",
+   "patterns": [
+    "(open|launch|start|switch to) [the] {app} [app] [please]"
+   ]
+  }
+ ]
+}
