@@ -1,0 +1,44 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main, "app-**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Check design files
+        run: python3 design/tools/check_design.py
+      - name: Unit tests, lint and debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon --stacktrace :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/spanda-debug.apk
+          sha256sum out/spanda-debug.apk > out/spanda-debug.apk.sha256
+      - uses: actions/upload-artifact@v6
+        with:
+          name: spanda-debug-apk
+          path: out/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: reports
+          path: |
+            android/*/build/reports/
+          if-no-files-found: ignore
