@@ -20,11 +20,23 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v5
-      - name: Check design files
-        run: python3 design/tools/check_design.py
+      - name: Check design files (and that generated art is up to date)
+        run: |
+          python3 design/tools/build_characters.py
+          python3 design/tools/build_launcher_icon.py
+          git diff --exit-code -- design/characters android/app/src/main/res/drawable
+          python3 design/tools/check_design.py
       - name: Unit tests, lint and debug APK
         working-directory: android
         run: ./gradlew --no-daemon --stacktrace :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+      - name: Inspect the APK
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$TOOLS/aapt2" dump badging "$APK" | grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission|application-label:|launchable-activity)"
+          "$TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          unzip -l "$APK" | grep -E "assets/(tools.json|tokens.json|characters/|nlu/)"
+          ls -l "$APK"
       - name: Collect APK
         run: |
           mkdir -p out

@@ -574,6 +574,41 @@ def document(layers, dim=1.0, title=""):
     return "\n".join(out) + "\n"
 
 
+def frame_data(spec):
+    """Everything the app needs to draw any skin in any state, with shapes stored once.
+
+    The Android build copies this file into the APK; PathParser turns each `d` into a Path.
+    """
+    shapes, index = [], {}
+
+    def ref(shape):
+        entry = [shape.d(), shape.fill or "", shape.stroke or "", round(shape.width, 2), round(shape.opacity, 2)]
+        key = json.dumps(entry)
+        if key not in index:
+            index[key] = len(shapes)
+            shapes.append(entry)
+        return index[key]
+
+    def pack(layers):
+        return [[name, [ref(s) for s in items]] for name, items in layers]
+
+    skins = {}
+    for skin in spec["skins"]:
+        states = {}
+        for state, pose in spec["states"].items():
+            states[state] = {"dim": pose.get("dim", 1.0),
+                             "layers": pack([(n, s) for n, s in compose(spec, pose, skin) if s])}
+        variants = {}
+        for pose_key, (part, modes) in spec["variants"].items():
+            for mode in modes:
+                layers, _ = spec["build"]({pose_key: mode}, skin)
+                names = [part] if part == "mouth" else [f"{part}_left", f"{part}_right"]
+                variants[f"{part}_{mode}"] = pack([(n, layers[n]) for n in names])
+        skins[skin] = {"states": states, "variants": variants}
+    return {"defaultSkin": spec["default"], "zOrder": spec["build"]({}, spec["default"])[1],
+            "headGroup": list(spec["head_group"]), "pivots": spec["pivots"], "shapes": shapes, "skins": skins}
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -608,6 +643,7 @@ def main():
                "states": {s: {k: (list(v) if isinstance(v, tuple) else v) for k, v in p.items()}
                           for s, p in spec["states"].items()}}
         write(base / "rig.json", json.dumps(rig, indent=2) + "\n")
+        write(base / "frames.json", json.dumps(frame_data(spec), separators=(",", ":")) + "\n")
         print(f"{who}: {len(list(base.rglob('*.svg')))} SVG files")
 
 
