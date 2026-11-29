@@ -159,6 +159,12 @@ def type_command(text: str) -> ET.Element | None:
     if field is None:
         return None
     tap(field)
+    # Like a person, wait for the keyboard. Letters sent while it is opening can be lost.
+    for _ in range(10):
+        if keyboard_open():
+            break
+        time.sleep(1)
+    time.sleep(2)
     typed = text.replace(" ", "%s")
     shell(f"input text '{typed}'")
     # Slow emulators deliver the letters late, so wait until all of them are in the box.
