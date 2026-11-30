@@ -185,8 +185,13 @@ def type_command(text: str) -> ET.Element | None:
 
 
 def send_letters(text: str) -> str:
-    typed = text.replace(" ", "%s")
-    return shell(f"input text '{typed}'").strip()
+    """Types in short pieces. Android drops a key press that is 10 seconds old, and a slow
+    emulator can take longer than that to work through a whole sentence sent in one go."""
+    said = []
+    for start in range(0, len(text), 6):
+        piece = text[start:start + 6].replace(" ", "%s")
+        said.append(shell(f"input text '{piece}'").strip())
+    return " ".join(filter(None, said))
 
 
 def wait_for_box(text: str) -> str:
